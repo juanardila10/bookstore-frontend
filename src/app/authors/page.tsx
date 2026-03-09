@@ -7,6 +7,10 @@ export default function AuthorsPage() {
   const { authors, updateAuthor, deleteAuthor } = useAuthors();
   const [editId, setEditId] = useState<number | null>(null);
   const [editData, setEditData] = useState<Author | null>(null);
+  const [filter, setFilter] = useState<string>('');
+
+  const filteredAuthors = authors.filter(author => author.name.toLowerCase().includes(filter.toLowerCase()));
+
 
   const startEdit = (author: Author) => {
     setEditId(author.id);
@@ -20,11 +24,36 @@ export default function AuthorsPage() {
     }
   };
 
+  
+  if (filter && filteredAuthors.length === 0) {
+    return (
+      <section>
+        <h1>Authors</h1>
+        <input
+          type="text"
+          placeholder="Filter by name..."
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+          style={{ marginBottom: '20px', padding: '10px', border: '1px solid #ccc', borderRadius: '4px' }}
+        />
+        <p>No matches found.</p>
+      </section>
+    );
+  }
+
   return (
     <section>
       <h1>Authors</h1>
+      <input
+        type="text"
+        placeholder="Filter by name..."
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+        style={{ marginBottom: '20px', padding: '10px', border: '1px solid #ccc', borderRadius: '4px' }}
+      />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '20px' }}>
-        {authors.map((author) => (
+    
+        {filteredAuthors.map((author) => (
           <div key={author.id} style={{ border: '1px solid #ccc', padding: '15px', borderRadius: '8px' }}>
             {editId === author.id ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>

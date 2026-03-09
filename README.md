@@ -1,4 +1,23 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Cómo ejecutar el proyecto del parcial
+
+1. Ejecutar la imagen de docker suministrada para el parcial, esto generará un API REST en http://127.0.0.1:8080/api/authors del cual consumiremos la data
+2. Ubicados en el root de este repositorio, por consola ejecutamos ```npm run dev``` esto expondrá nuestra página web en http://localhost:3000\authors
+
+3. Entramos a http://localhost:3000\authors deberíamos ver lo siguiente:
+
+![alt text](image.png)
+
+4. En este caso podemos interactuar directamente con la aplicación.
+
+5. Para ejecutar las pruebas, nos paramos en el root del repositorio y ejecutamos ```npm test```, deberíamos observar lo siguiente: 
+
+![alt text](image-1.png)
+
+
+## Estrategia de persistencia de datos
+
+En el proyecto, el estado de los autores es manejado usando el Api de contexto de react. En la ruta .\src\context\AuthorContext AuthorContext es creado para mantener el estado y todas las funciones relacionadas con autores se encuentran ahí. El componente AuthorProvider es la que permite que cualquier componente pueda acceder al estado de autores y a todas sus funciones relacionadas. Manteniendo consistencia entre rutas
 
 ## Getting Started
 
